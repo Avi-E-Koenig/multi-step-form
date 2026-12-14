@@ -48,7 +48,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/solutions/multi-step-form-in-react-test-first-with-vitest-and-playwright-LSigC_q-7E)
 - Repository URL: [github.com/Avi-E-Koenig/multi-step-form](https://github.com/Avi-E-Koenig/multi-step-form)
 - Live Site URL: [avi-e-koenig.github.io/multi-step-form](https://avi-e-koenig.github.io/multi-step-form/)
 
@@ -101,13 +101,13 @@ The logic is outside the components, in [`src/form`](./src/form):
 
 ### How it is tested
 
-There are 95 Vitest tests and 7 Playwright stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first.
+There are 97 Vitest tests and 7 Playwright stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first.
 
 | Kind                  | Count  | What they cover                                                                       |
 | --------------------- | ------ | ------------------------------------------------------------------------------------- |
 | Unit tests, logic     | 55     | The reducer, the validation and the pricing                                           |
 | Unit tests, component | 16     | `TextField`, `PlanStep`, `AddOnsStep` and `SummaryStep`, with `vi.fn()` for callbacks |
-| Integration tests     | 24     | `App` with all its real parts: every step, the errors, Go Back, Change and Confirm    |
+| Integration tests     | 26     | `App` with all its real parts: every step, the errors, Go Back, Change and Confirm    |
 | End-to-end tests      | 7 (×3) | User stories in a real browser, in Chromium, Firefox and WebKit                       |
 
 **The end-to-end tests read as user stories**, as FM's article suggests: "I want to see a summary of my selections, so that I can confirm my order". Each one goes through the whole form. Besides the three from the article (summary, validation, changing the order), they cover Go Back keeping the info, ordering with the keyboard alone, and the buttons staying in reach on a phone.
@@ -120,13 +120,14 @@ There are 95 Vitest tests and 7 Playwright stories, each run in three browsers. 
 
 Some of the design's colours are too faint to meet WCAG 2.2 AA, so I changed these and kept the rest:
 
-| What                                       | Design                       | Changed to                   |
-| ------------------------------------------ | ---------------------------- | ---------------------------- |
-| Grey text: descriptions, placeholders, /mo | `#9699aa`, 2.81:1            | `#70727f`, 4.77:1            |
-| Error text                                 | `#ee374a`, 4.02:1            | `#dd3345`, 4.53:1            |
-| Borders of fields, plans and add-ons       | `#d6d9e6`, 1.41:1            | `#8e9099`, 3.18:1            |
-| "STEP 1" labels in the sidebar             | `#abbcff` on purple, 3.34:1  | `#d3dcff`, 4.53:1            |
-| Confirm button on hover                    | `#928cff`, white text 2.83:1 | `#6259ff`, white text 4.78:1 |
+| What                                       | Design                                       | Changed to                               |
+| ------------------------------------------ | -------------------------------------------- | ---------------------------------------- |
+| Grey text: descriptions, placeholders, /mo | `#9699aa`, 2.81:1                            | `#70727f`, 4.77:1                        |
+| Error text                                 | `#ee374a`, 4.02:1                            | `#dd3345`, 4.53:1                        |
+| Borders of fields, plans and add-ons       | `#d6d9e6`, 1.41:1                            | `#8e9099`, 3.18:1                        |
+| "STEP 1" labels in the sidebar             | `#abbcff` on purple, 3.34:1                  | `#d3dcff`, 4.53:1                        |
+| Confirm button on hover                    | `#928cff`, white text 2.83:1                 | `#6259ff`, white text 4.78:1             |
+| Selected plan                              | 1px purple border, 1.94:1 against the others | 2px border, so colour isn't the only cue |
 
 ### Decisions the brief left open
 
