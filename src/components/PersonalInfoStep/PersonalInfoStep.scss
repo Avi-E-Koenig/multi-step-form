@@ -1,0 +1,12 @@
+@use '../../styles/tokens' as *;
+
+.personal-info {
+  display: grid;
+  gap: 16px;
+}
+
+@include desktop {
+  .personal-info {
+    gap: 24px;
+  }
+}

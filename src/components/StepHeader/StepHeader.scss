@@ -1,0 +1,27 @@
+@use '../../styles/tokens' as *;
+
+.step-header {
+  margin-bottom: 22px;
+}
+
+.step-header__title {
+  margin-bottom: 9px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-heading);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@include desktop {
+  .step-header {
+    margin-bottom: 40px;
+  }
+
+  .step-header__title {
+    margin-bottom: 11px;
+    font-size: 2rem;
+  }
+}

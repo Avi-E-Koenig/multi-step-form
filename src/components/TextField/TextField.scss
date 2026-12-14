@@ -1,0 +1,70 @@
+@use '../../styles/tokens' as *;
+
+.text-field__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.text-field__label {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+
+.text-field__error {
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+
+.text-field__input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5em 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--color-heading);
+  background-color: var(--color-surface);
+
+  &::placeholder {
+    color: var(--color-text);
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus {
+    border-color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline-offset: 1px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+}
+
+@include desktop {
+  .text-field__top {
+    margin-bottom: 8px;
+  }
+
+  .text-field__label,
+  .text-field__error {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .text-field__input {
+    min-height: 48px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+}
