@@ -1,22 +1,34 @@
-# Frontend Mentor - Multi-step form
+# Frontend Mentor - Multi-step form solution
 
-![Design preview for the Multi-step form coding challenge](preview.jpg)
+This is a solution to the [Multi-step form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [How it is tested](#how-it-is-tested)
+  - [Where I changed the design](#where-i-changed-the-design)
+  - [Decisions the brief left open](#decisions-the-brief-left-open)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+A four-step subscription form: personal info, a plan with monthly or yearly billing, optional add-ons, and a summary to confirm. It is the third project of Frontend Mentor's front-end testing path, so it adds Playwright end-to-end tests to the unit and integration tests.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this multi-step form and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - Complete each step of the sequence
 - Go back to a previous step to update their selections
@@ -28,87 +40,141 @@ Your users should be able to:
   - The email address is not formatted correctly
   - A step is submitted, but no selection has been made
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The plan step at 1440px with yearly billing on: Advanced is selected, each plan shows its yearly price and "2 months free"](./screenshots/desktop.jpg)
 
-## Where to find everything
+<img src="./screenshots/mobile.jpg" alt="The summary on a 375px phone: Advanced (Monthly) at $12/mo, Online service at +$1/mo and a total of +$13/mo, with Go Back and Confirm in a bar at the bottom" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/multi-step-form](https://github.com/Avi-E-Koenig/multi-step-form)
+- Live Site URL: [avi-e-koenig.github.io/multi-step-form](https://avi-e-koenig.github.io/multi-step-form/)
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+### Built with
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+- React 19 and TypeScript (strict), built with Vite
+- Vitest, Testing Library, user-event and jsdom for unit and integration tests
+- Playwright for end-to-end tests in Chromium, Firefox and WebKit
+- Sass (SCSS): one stylesheet per component, BEM class names, design tokens as custom properties
+- Native form controls: radios for the plans, checkboxes for the add-ons, a checkbox with `role="switch"` for the billing
+- oxlint, Stylelint and Prettier
+- Ubuntu, self-hosted
+- GitHub Actions to test, build and deploy to GitHub Pages
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Running it locally
 
-## Using AI coding assistants
+```bash
+npm ci
+npm run dev             # Vite dev server
+npm run test:component  # Vitest: unit and integration tests
+npx playwright install  # once, for the end-to-end tests
+npm run test:e2e        # Playwright, starts the dev server itself
+npm test                # both
+npm run build           # tsc -b, then vite build into dist/
+```
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Component breakdown
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```text
+App                    the form state (useReducer), focus after each step
+├─ StepList            the four steps, aria-current="step" on the current one
+├─ StepHeader          the step's heading and description
+├─ PersonalInfoStep
+│  └─ TextField ×3     label, input and its error
+├─ PlanStep            plan radios and the billing switch
+├─ AddOnsStep          add-on checkboxes
+├─ SummaryStep         the order, its total and "Change"
+└─ ThankYou
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+The logic is outside the components, in [`src/form`](./src/form):
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+- [`reducer.ts`](./src/form/reducer.ts): the state and every way it changes, including whether a step may move on
+- [`validation.ts`](./src/form/validation.ts): the checks for name, email and phone
+- [`pricing.ts`](./src/form/pricing.ts): the plans and add-ons, yearly prices, the total and how prices are written
 
-## Building your project
+**One form, one submit.** Every step lives inside one `<form>`, and Next Step is its submit button, so Enter works in any field. The reducer decides whether the step may move on. If it may not, it turns the errors on, and `App` moves the focus to the first field with an error. When the step changes, the focus goes to the new heading.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### How it is tested
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+There are 95 Vitest tests and 7 Playwright stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first.
 
-## Deploying your project
+| Kind                  | Count  | What they cover                                                                       |
+| --------------------- | ------ | ------------------------------------------------------------------------------------- |
+| Unit tests, logic     | 55     | The reducer, the validation and the pricing                                           |
+| Unit tests, component | 16     | `TextField`, `PlanStep`, `AddOnsStep` and `SummaryStep`, with `vi.fn()` for callbacks |
+| Integration tests     | 24     | `App` with all its real parts: every step, the errors, Go Back, Change and Confirm    |
+| End-to-end tests      | 7 (×3) | User stories in a real browser, in Chromium, Firefox and WebKit                       |
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**The end-to-end tests read as user stories**, as FM's article suggests: "I want to see a summary of my selections, so that I can confirm my order". Each one goes through the whole form. Besides the three from the article (summary, validation, changing the order), they cover Go Back keeping the info, ordering with the keyboard alone, and the buttons staying in reach on a phone.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**`StepList`, `StepHeader`, `PersonalInfoStep` and `ThankYou` have no unit tests.** They only display things or pass values on, and every integration test goes through them.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**The tests are tested too.** I broke the code on purpose in 23 places, such as twelve months for a year, a phone number with 6 digits, a missing focus call or an error shown before Next, and at least one test failed each time.
 
-## Create a custom `README.md`
+### Where I changed the design
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+Some of the design's colours are too faint to meet WCAG 2.2 AA, so I changed these and kept the rest:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+| What                                       | Design                       | Changed to                   |
+| ------------------------------------------ | ---------------------------- | ---------------------------- |
+| Grey text: descriptions, placeholders, /mo | `#9699aa`, 2.81:1            | `#70727f`, 4.77:1            |
+| Error text                                 | `#ee374a`, 4.02:1            | `#dd3345`, 4.53:1            |
+| Borders of fields, plans and add-ons       | `#d6d9e6`, 1.41:1            | `#8e9099`, 3.18:1            |
+| "STEP 1" labels in the sidebar             | `#abbcff` on purple, 3.34:1  | `#d3dcff`, 4.53:1            |
+| Confirm button on hover                    | `#928cff`, white text 2.83:1 | `#6259ff`, white text 4.78:1 |
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### Decisions the brief left open
 
-## Submitting your solution
+- **Errors appear when you press Next Step**, not while you type. After that, each one disappears as soon as its field is fixed.
+- **The phone number takes 7 to 15 digits**, spaces and a leading +.
+- **No plan is selected at the start**, so "a step is submitted, but no selection has been made" can happen: Next Step without a plan shows "Please select a plan". Add-ons are optional.
+- **The step list only shows where you are.** Next Step, Go Back and Change are the way to move, so you can't skip a step that has errors.
+- **The thank-you screen keeps step 4 highlighted**, as in the design.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+### What tripped me up
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+**The screen reader didn't read the plan error.** After Next Step without a plan, the focus goes to the first plan, which is described by the error. Every test passed, but Orca read "Arcade, radio button, $9/mo" without it: it reads the focused radio before its new description arrives. The error is now also `role="alert"`, so it is announced by itself.
 
-## Sharing your solution
+**A smaller browser font switched to the desktop layout on a phone.** The breakpoint is in `em`, so with a 12px browser font it started at 480px, and the fixed 274px sidebar left the plans no room. The breakpoint now also needs 640px, and the sidebar shrinks with the card (`minmax(max-content, 274fr) minmax(0, 634fr)`, which is exactly 274px at the design's width).
 
-There are multiple places you can share your solution:
+**A space at the start of a `<span>` was dropped from the accessible description.** "$120/yr" and " 2 months free" became "$120/yr2 months free". Each part now has its own id in `aria-describedby`.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### What I learned
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+**End-to-end tests catch what jsdom can't see.** The phone test checks that Confirm stays in the viewport with every add-on chosen, which depends on real layout (the bar at the bottom is `position: sticky`).
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+**A reducer that refuses to move on keeps the rule in one place.** The components never decide whether a step is valid. The same `stepErrors` function decides in the reducer and tells `App` where to put the focus:
 
-## Got feedback for us?
+```ts
+if (Object.keys(stepErrors(state)).length > 0) return { ...state, showErrors: true };
+```
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### Checks
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+- Comparison with the Figma frames for every step at 375px and 1440px.
+- Everything with the keyboard alone in Chromium, Firefox and WebKit (also an end-to-end test).
+- Widths from 320px to 1920px with a browser font of 12px, 16px, 20px and 32px, zoomed to 200% and 400%, and in landscape: no overflow.
+- axe-core (WCAG 2.2 A/AA): no violations in every step, with the errors showing, at 375px and 1440px.
+- A scripted run with the Orca screen reader through the whole form, errors included.
 
-**Have fun building!** 🚀
+### Continued development
+
+- Keep the form in `sessionStorage`, so a reload doesn't lose it.
+- Send the order to an API and handle a failed request.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose Sass, the reducer, when errors appear, the phone rule, no default plan, a step list that only shows progress, and to bring the colours up to AA. Claude wrote the tests, then the code and styles, and drafted this README.
+- Scripted checks compared the screens with the Figma frames, broke the code to test the tests, and ran the browser, axe-core and screen reader passes.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
