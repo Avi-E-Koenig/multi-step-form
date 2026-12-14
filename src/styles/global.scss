@@ -1,0 +1,73 @@
+// Page-wide base styles.
+@use 'tokens';
+
+@each $weight in 400, 500, 700 {
+  @font-face {
+    font-family: Ubuntu;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/fonts/ubuntu-latin-#{$weight}-normal.woff2') format('woff2');
+  }
+}
+
+:root {
+  @include tokens.tokens;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+body {
+  font-family: Ubuntu, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-page);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  @include tokens.visually-hidden;
+}

@@ -1,0 +1,45 @@
+// Design tokens from the Figma variables, as CSS custom properties,
+// plus the Sass-only values (breakpoint, mixins) the components share.
+
+@mixin tokens {
+  --color-page: #eff5ff;
+  --color-surface: #fff;
+  --color-surface-tint: #f8f9ff;
+  --color-heading: #022959;
+  --color-accent: #483eff;
+  --color-accent-soft: #6259ff;
+  --color-step-active: #bee2fd;
+
+  /* Changed from the design to reach WCAG AA (listed in the README):
+     text 4.5:1 on white and on the tint, borders 3:1 */
+  --color-text: #70727f; /* design #9699aa, 2.8:1 */
+  --color-error: #dd3345; /* design #ee374a, 4.0:1 */
+  --color-border: #8e9099; /* design #d6d9e6, 1.4:1 */
+  --color-step-label: #d3dcff; /* design #abbcff, 3.3:1 on the sidebar */
+
+  --radius-card: 10px;
+  --radius-sidebar: 10px;
+  --radius-field: 8px;
+  --radius-button: 8px;
+
+  --focus-ring: 2px solid var(--color-accent);
+}
+
+// Design frames: mobile 375, tablet 768 and desktop 1440 (tablet uses the desktop layout).
+// em, so the layout follows the user's font size.
+$desktop: 40em;
+
+@mixin desktop {
+  @media (width >= $desktop) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
