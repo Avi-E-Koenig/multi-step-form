@@ -1,0 +1,146 @@
+@use '../../styles/tokens' as *;
+
+.plan-step__plans {
+  display: grid;
+  gap: 12px;
+}
+
+.plan-step__error {
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--color-error);
+}
+
+.plan {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &:has(:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-tint);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+.plan__icon {
+  flex-shrink: 0;
+}
+
+.plan__text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.plan__name {
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+
+.plan__price {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin-top: -7px;
+}
+
+.plan__free {
+  margin-top: -4px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+
+.billing {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 24px;
+  border-radius: 8px;
+  background-color: var(--color-surface-tint);
+}
+
+.billing__option {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  cursor: pointer;
+
+  &[data-active] {
+    color: var(--color-heading);
+  }
+}
+
+.billing__switch {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background-color: var(--color-heading);
+  cursor: pointer;
+  appearance: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    transition: translate 0.2s;
+  }
+
+  &:checked::before {
+    translate: 18px 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+@include desktop {
+  .plan-step__plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .plan-step__error {
+    grid-column: 1 / -1;
+  }
+
+  .plan {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 39px;
+    min-height: 160px;
+    padding: 19px 16px 16px;
+  }
+
+  .billing {
+    margin-top: 32px;
+  }
+}
