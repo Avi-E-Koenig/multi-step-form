@@ -100,15 +100,28 @@ describe('step 1: personal info', () => {
     );
   });
 
-  it('clears each error as soon as the field is fixed', async () => {
-    const user = setup();
-    await next(user);
-    await user.type(screen.getByLabelText('Name'), 'V');
+  it.each([
+    ['Name', 'V'],
+    ['Email Address', 'v@e.co'],
+    ['Phone Number', '1234567'],
+  ])(
+    'clears the %s error as soon as the field is fixed, and only that one',
+    async (label, value) => {
+      const user = setup();
+      await next(user);
+      await user.type(screen.getByLabelText(label), value);
 
-    expect(screen.getByLabelText('Name')).not.toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByLabelText('Name')).not.toHaveAccessibleDescription();
-    expect(screen.getByLabelText('Email Address')).toHaveAttribute('aria-invalid', 'true');
-  });
+      for (const other of ['Name', 'Email Address', 'Phone Number']) {
+        const field = screen.getByLabelText(other);
+        if (other === label) {
+          expect(field).not.toHaveAttribute('aria-invalid', 'true');
+          expect(field).not.toHaveAccessibleDescription();
+        } else {
+          expect(field).toHaveAttribute('aria-invalid', 'true');
+        }
+      }
+    },
+  );
 
   it('does not show errors while the user types before pressing Next', async () => {
     const user = setup();
@@ -259,6 +272,11 @@ describe('step 4: summary', () => {
 
     expect(screen.getByText('Arcade (Yearly)')).toBeInTheDocument();
     expect(screen.getByText('$90/yr')).toBeInTheDocument();
+    const addOns = within(screen.getByRole('list', { name: 'Add-ons' })).getAllByRole('listitem');
+    expect(addOns.map((item) => item.textContent)).toEqual([
+      'Online service+$10/yr',
+      'Larger storage+$20/yr',
+    ]);
     expect(screen.getByText('Total (per year)').parentElement).toHaveTextContent('+$120/yr');
   });
 
