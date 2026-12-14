@@ -1,4 +1,5 @@
 import type { Ref } from 'react';
+import thankYouIcon from '../../assets/icon-thank-you.svg';
 import './ThankYou.scss';
 
 type Props = { headingRef: Ref<HTMLHeadingElement> };
@@ -6,13 +7,7 @@ type Props = { headingRef: Ref<HTMLHeadingElement> };
 export function ThankYou({ headingRef }: Props) {
   return (
     <div className="thank-you">
-      <img
-        className="thank-you__icon"
-        src="./images/icon-thank-you.svg"
-        alt=""
-        width="80"
-        height="80"
-      />
+      <img className="thank-you__icon" src={thankYouIcon} alt="" width="80" height="80" />
       <h1 className="thank-you__title" ref={headingRef} tabIndex={-1}>
         Thank you!
       </h1>

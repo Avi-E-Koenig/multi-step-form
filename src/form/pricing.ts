@@ -3,9 +3,9 @@
 export type Billing = 'monthly' | 'yearly';
 
 export const PLANS = [
-  { id: 'arcade', name: 'Arcade', monthly: 9, icon: 'icon-arcade.svg' },
-  { id: 'advanced', name: 'Advanced', monthly: 12, icon: 'icon-advanced.svg' },
-  { id: 'pro', name: 'Pro', monthly: 15, icon: 'icon-pro.svg' },
+  { id: 'arcade', name: 'Arcade', monthly: 9 },
+  { id: 'advanced', name: 'Advanced', monthly: 12 },
+  { id: 'pro', name: 'Pro', monthly: 15 },
 ] as const;
 
 export const ADD_ONS = [

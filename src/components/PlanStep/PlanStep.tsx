@@ -1,6 +1,12 @@
 import { useId } from 'react';
 import { PLANS, formatPrice, priceFor, type Billing, type PlanId } from '../../form/pricing';
+import advancedIcon from '../../assets/icon-advanced.svg';
+import arcadeIcon from '../../assets/icon-arcade.svg';
+import proIcon from '../../assets/icon-pro.svg';
 import './PlanStep.scss';
+
+// imported, so Vite inlines them and they show with the step instead of a moment later
+const ICONS: Record<PlanId, string> = { arcade: arcadeIcon, advanced: advancedIcon, pro: proIcon };
 
 type Props = {
   plan: PlanId | null;
@@ -26,7 +32,7 @@ export function PlanStep({ plan, billing, error, onSelect, onBillingChange }: Pr
             {error}
           </p>
         )}
-        {PLANS.map(({ id: planId, name, monthly, icon }) => (
+        {PLANS.map(({ id: planId, name, monthly }) => (
           <label key={planId} className="plan">
             <input
               className="plan__radio visually-hidden"
@@ -45,7 +51,7 @@ export function PlanStep({ plan, billing, error, onSelect, onBillingChange }: Pr
                 .join(' ')}
               data-invalid={error ? true : undefined}
             />
-            <img className="plan__icon" src={`./images/${icon}`} alt="" width="40" height="40" />
+            <img className="plan__icon" src={ICONS[planId]} alt="" width="40" height="40" />
             <span className="plan__text">
               <span className="plan__name" id={`${id}-${planId}-name`}>
                 {name}
