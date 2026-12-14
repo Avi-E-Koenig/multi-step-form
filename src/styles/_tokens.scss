@@ -16,21 +16,28 @@
   --color-error: #dd3345; /* design #ee374a, 4.0:1 */
   --color-border: #8e9099; /* design #d6d9e6, 1.4:1 */
   --color-step-label: #d3dcff; /* design #abbcff, 3.3:1 on the sidebar */
+  --color-confirm-hover: #6259ff; /* design #928cff, white text 2.8:1 */
+
+  --color-next-hover: #164a8a;
+  --color-divider: #d6d9e6; /* decorative line, not a control boundary */
 
   --radius-card: 10px;
   --radius-sidebar: 10px;
-  --radius-field: 8px;
-  --radius-button: 8px;
+  --radius-field: 4px;
+  --radius-button: 4px;
+  --shadow-card: 0 25px 40px -20px rgb(0 0 0 / 9.5%);
 
   --focus-ring: 2px solid var(--color-accent);
 }
 
 // Design frames: mobile 375, tablet 768 and desktop 1440 (tablet uses the desktop layout).
-// em, so the layout follows the user's font size.
+// em, so the layout follows the user's font size; the px floor keeps a small browser
+// font (12px) from switching to the sidebar layout on a phone-sized window.
 $desktop: 40em;
+$desktop-floor: 640px;
 
 @mixin desktop {
-  @media (width >= $desktop) {
+  @media (width >= $desktop) and (width >= $desktop-floor) {
     @content;
   }
 }
