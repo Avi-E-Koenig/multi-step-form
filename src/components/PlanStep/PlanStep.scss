@@ -25,9 +25,12 @@
     border-color: var(--color-accent);
   }
 
+  // a 2px edge as well as the colour, so the selection isn't shown by colour alone
+  // (the accent border is only 1.9:1 against the normal one); inset, so nothing moves
   &:has(:checked) {
     border-color: var(--color-accent);
     background-color: var(--color-surface-tint);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
   }
 
   &:has(:focus-visible) {

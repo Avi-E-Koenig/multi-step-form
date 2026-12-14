@@ -137,6 +137,9 @@ test.describe('keyboard', () => {
     await page.keyboard.press('Tab');
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('radio', { name: 'Advanced' })).toBeChecked();
+    // the selected card has a thicker edge, not just another colour
+    await expect(page.locator('label.plan').nth(1)).toHaveCSS('box-shadow', /inset/);
+    await expect(page.locator('label.plan').nth(0)).toHaveCSS('box-shadow', 'none');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Space');
     await expect(page.getByRole('switch', { name: 'Yearly billing' })).toBeChecked();
