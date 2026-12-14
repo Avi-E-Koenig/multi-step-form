@@ -1,0 +1,77 @@
+@use '../../styles/tokens' as *;
+
+.step-list {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding-top: 32px;
+}
+
+.step-list__item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.step-list__number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--color-surface);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--color-surface);
+
+  [aria-current='step'] > & {
+    border-color: var(--color-step-active);
+    background-color: var(--color-step-active);
+    color: var(--color-heading);
+  }
+}
+
+.step-list__text {
+  @include visually-hidden;
+}
+
+.step-list__label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-step-label);
+}
+
+.step-list__name {
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-surface);
+}
+
+@include desktop {
+  .step-list {
+    flex-direction: column;
+    gap: 32px;
+    justify-content: flex-start;
+    padding: 40px 32px;
+    border-radius: var(--radius-sidebar);
+    background: var(--color-accent) url('/images/bg-sidebar-desktop.svg') bottom center / cover
+      no-repeat;
+  }
+
+  .step-list__text {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
