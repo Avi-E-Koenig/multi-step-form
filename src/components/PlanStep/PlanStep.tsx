@@ -18,7 +18,6 @@ type Props = {
 
 export function PlanStep({ plan, billing, error, onSelect, onBillingChange }: Props) {
   const id = useId();
-  const errorId = `${id}-error`;
   const yearly = billing === 'yearly';
 
   return (
@@ -26,9 +25,9 @@ export function PlanStep({ plan, billing, error, onSelect, onBillingChange }: Pr
       <fieldset className="plan-step__plans">
         <legend className="visually-hidden">Plan</legend>
         {error && (
-          // role="alert": Orca reads the focused radio before its new description, so the error
-          // is announced on its own as well
-          <p className="plan-step__error" id={errorId} role="alert">
+          // role="alert" alone carries the message: Orca reads the focused radio before a new
+          // description, and in the radios' description too NVDA/JAWS/VoiceOver would read it twice
+          <p className="plan-step__error" role="alert">
             {error}
           </p>
         )}
@@ -42,11 +41,7 @@ export function PlanStep({ plan, billing, error, onSelect, onBillingChange }: Pr
               checked={plan === planId}
               onChange={() => onSelect(planId)}
               aria-labelledby={`${id}-${planId}-name`}
-              aria-describedby={[
-                `${id}-${planId}-price`,
-                yearly && `${id}-${planId}-free`,
-                error && errorId,
-              ]
+              aria-describedby={[`${id}-${planId}-price`, yearly && `${id}-${planId}-free`]
                 .filter(Boolean)
                 .join(' ')}
               data-invalid={error ? true : undefined}

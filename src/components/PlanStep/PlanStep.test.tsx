@@ -43,11 +43,9 @@ describe('PlanStep', () => {
     expect(onBillingChange).toHaveBeenCalledWith('monthly');
   });
 
-  it('describes each plan with its error when there is one', () => {
+  it('leaves the error out of each plan description, so the alert reads it once', () => {
     setup({ error: 'Please select a plan' });
-    expect(screen.getByRole('radio', { name: 'Arcade' })).toHaveAccessibleDescription(
-      '$9/mo Please select a plan',
-    );
+    expect(screen.getByRole('radio', { name: 'Arcade' })).toHaveAccessibleDescription('$9/mo');
   });
 
   it('announces the error as soon as it appears', () => {
