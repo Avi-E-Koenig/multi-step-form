@@ -127,14 +127,27 @@ test.describe('keyboard', () => {
     await page.keyboard.press('Tab');
     await page.keyboard.type('Vanessa Mint');
     await page.keyboard.press('Tab');
-    await page.keyboard.type('vanessamint@email.com');
     await page.keyboard.press('Tab');
     await page.keyboard.type('+1 234 567 890');
+    // a refused Next sends the focus to the first field with an error
+    await page.keyboard.press('Enter');
+    await expect(page.getByLabel('Email Address')).toBeFocused();
+    await page.keyboard.type('vanessamint@email.com');
     await page.keyboard.press('Enter');
     await expect(heading(page)).toHaveText('Select your plan');
+    // a new step sends the focus to its heading
+    await expect(heading(page)).toBeFocused();
 
-    // the first radio takes the focus; arrows move and select
+    // refused without a plan: Tab past the radios and the switch to Next, focus returns to the plans
     await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Next Step' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('radio', { name: 'Arcade' })).toBeFocused();
+
+    // arrows move and select
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('radio', { name: 'Advanced' })).toBeChecked();
     // the selected card has a thicker edge, not just another colour
@@ -145,12 +158,14 @@ test.describe('keyboard', () => {
     await expect(page.getByRole('switch', { name: 'Yearly billing' })).toBeChecked();
     await page.keyboard.press('Enter');
     await expect(heading(page)).toHaveText('Pick add-ons');
+    await expect(heading(page)).toBeFocused();
 
     await page.keyboard.press('Tab');
     await page.keyboard.press('Space');
     await expect(page.getByRole('checkbox', { name: 'Online service' })).toBeChecked();
     await page.keyboard.press('Enter');
     await expect(heading(page)).toHaveText('Finishing up');
+    await expect(heading(page)).toBeFocused();
     await expect(page.locator('.summary__total')).toHaveText('Total (per year)+$130/yr');
   });
 });
